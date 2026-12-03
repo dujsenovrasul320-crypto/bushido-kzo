@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#171717"><title>BUSHIDO KZO — меню и доставка</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top"><div class="topin"><a class="brand" href="/"><span class="mark">武</span><span><b>BUSHIDO KZO</b><small>ЯПОНСКАЯ КУХНЯ · ДОСТАВКА</small></span></a><div class="topright"><span class="hours">Ежедневно · 10:00–23:00</span><button class="lang" id="lang">ҚАЗ</button></div></div></header>
+<main class="wrap">
+<section class="hero"><div><span class="eyebrow">BUSHIDO KZO</span><h1 id="heroTitle">Вкус, который хочется повторить</h1><p id="heroSub">Роллы, пицца и закуски — заказывайте онлайн</p><span class="tag">СВЕЖЕЕ · ВКУСНО · С ДОСТАВКОЙ</span></div></section>
+<div class="info"><span>🛵 Доставка по городу</span><span>🕒 Принимаем заказы ежедневно</span><a href="tel:+77059811144">📞 +7 705 981-11-44</a></div>
+<div class="layout"><div class="catalog"><nav class="stickycats"><div class="cats" id="cats"><span class="loading">Загружаем меню…</span></div></nav><div id="menu"></div><div id="error" class="error" hidden></div></div>
+<aside class="cart"><h2>Ваш заказ</h2><div id="cartItems"><div class="empty">Корзина пока пуста.<br>Добавьте любимые блюда</div></div><div class="sum"><span>Итого</span><span id="total">0 ₸</span></div><button class="checkout" id="checkout" disabled>Оформить заказ</button><div class="note">После оформления заказ откроется в WhatsApp для подтверждения.</div></aside></div>
+</main>
+<button class="mobilecart" id="mobilecart"><span>Корзина · <b id="mobilecount">0</b></span><span id="mobiletotal">0 ₸ →</span></button>
+<footer>BUSHIDO KZO · Спасибо, что выбираете нас</footer>
+<div class="modal" id="modal"><div class="dialog"><button class="close" id="close">✕</button><h2>Оформление заказа</h2><p class="muted">Укажите данные для доставки</p><input class="field" id="name" placeholder="Ваше имя" autocomplete="name"><input class="field" id="phone" placeholder="Номер телефона" type="tel" autocomplete="tel"><input class="field" id="address" placeholder="Адрес доставки" autocomplete="street-address"><textarea class="field" id="comment" placeholder="Комментарий к заказу" rows="3"></textarea><button class="checkout" id="send">Отправить заказ в WhatsApp</button><div id="sendError" class="error" hidden></div></div></div>
+<script src="/app.js" defer></script>
+</body></html>
