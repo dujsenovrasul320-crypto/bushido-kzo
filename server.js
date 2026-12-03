@@ -3,6 +3,7 @@ const express=require('express'), session=require('express-session'), helmet=req
 const bcrypt=require('bcryptjs'), Database=require('better-sqlite3'), multer=require('multer');
 const path=require('path'), fs=require('fs');
 const app=express(), db=new Database('bushido.sqlite');
+app.set('trust proxy', 1);
 const PORT=process.env.PORT||3000, WA=(process.env.WHATSAPP_NUMBER||'77059811144').replace(/\D/g,'');
 if(!process.env.SESSION_SECRET) console.warn('WARNING: set SESSION_SECRET in production');
 app.use(helmet({contentSecurityPolicy:false}));
@@ -16,8 +17,14 @@ CREATE TABLE IF NOT EXISTS products(id INTEGER PRIMARY KEY AUTOINCREMENT, catego
 CREATE TABLE IF NOT EXISTS orders(id INTEGER PRIMARY KEY AUTOINCREMENT, customer TEXT, phone TEXT, address TEXT, comment TEXT, items TEXT NOT NULL, total INTEGER NOT NULL, status TEXT DEFAULT 'new', created_at TEXT DEFAULT CURRENT_TIMESTAMP);`);
 const adminUser=process.env.ADMIN_USERNAME||'admin', adminPass=process.env.ADMIN_PASSWORD||'ChangeThisPassword123!';
 const existing=db.prepare('SELECT id FROM admins WHERE username=?').get(adminUser);
-if(!existing) db.prepare('INSERT INTO admins(username,password_hash) VALUES(?,?)').run(adminUser,bcrypt.hashSync(adminPass,12));
-const count=db.prepare('SELECT COUNT(*) n FROM products').get().n;
+
+if(existing){
+  db.prepare('UPDATE admins SET password_hash=? WHERE username=?')
+    .run(bcrypt.hashSync(adminPass,12),adminUser);
+}else{
+  db.prepare('INSERT INTO admins(username,password_hash) VALUES(?,?)')
+    .run(adminUser,bcrypt.hashSync(adminPass,12));
+}
 if(!count){
  const rows=[
  ['pizza','Пепперони','Пепперони','', '',1800],['pizza','Болоньезе','Болоньезе','','',2000],['pizza','4 сезона','4 мезгіл','','',2000],['pizza','Маргарита','Маргарита','','',1500],['pizza','Сырная','Ірімшікті','','',1500],['pizza','Пицца с грибами','Саңырауқұлақты пицца','','',1700],['pizza','Куриная','Тауық еті қосылған','','',1700],
